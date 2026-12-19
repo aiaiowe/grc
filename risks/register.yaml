@@ -1,0 +1,58 @@
+# AIAIOWE risk register (ISO/IEC 27001:2022 6.1.2, 6.1.3, 8.2, 8.3).
+# Method, scales and rules: risks/METHOD.md. CI fails when a review date has
+# passed, so an accepted risk cannot quietly go stale.
+- id: R-01
+  title: Everyday Mac account has administrator rights
+  asset: Founder's Mac
+  owner: Founder
+  risk: >-
+    Malware or a prompt-injected agent running as the founder could gain
+    administrator rights on the device without a separate login.
+  likelihood: 2
+  impact: 3
+  treatment: accept
+  accepted: 2026-12-19
+  review: 2027-03-19
+  rationale: >-
+    Single-person company with one device and one user. Code reaching main
+    still needs a hardware security key with PIN and touch, which admin rights
+    on the Mac do not bypass. FileVault and System Integrity Protection are on.
+  consequence: Fails Cyber Essentials requirement CE-A4 until fixed.
+  affects: [CE-A4, A.8.2, AC-6]
+- id: R-02
+  title: AirPlay Receiver and Media Sharing left on
+  asset: Founder's Mac
+  owner: Founder
+  risk: >-
+    Two services on the founder's Mac listen for connections from the local
+    network, which widens what a device on the same network can reach.
+  likelihood: 2
+  impact: 2
+  treatment: accept
+  accepted: 2026-12-19
+  review: 2027-03-19
+  rationale: >-
+    Exposure is limited to the local network behind the founder's router,
+    whose admin access is key-only and not reachable from the internet. The
+    macOS firewall is on.
+  consequence: Fails Cyber Essentials requirement CE-C1 until fixed.
+  affects: [CE-C1, A.8.20, CM-7]
+- id: R-03
+  title: Mac fixes not yet re-verified
+  asset: Founder's Mac
+  owner: Founder
+  risk: >-
+    The firewall, screen lock, automatic update and macOS 27.3 changes made on
+    2026-12-19 have not been confirmed by re-running the check script, so one
+    of them may not have taken effect.
+  likelihood: 2
+  impact: 2
+  treatment: accept
+  accepted: 2026-12-19
+  review: 2027-03-19
+  rationale: >-
+    Each change was applied from a command block with a built-in check of its
+    own. Re-running the script is a few minutes' work and is due at the next
+    review.
+  consequence: The four rows stay "Evidence pending" rather than "Self-checked".
+  affects: [CE-F5, CE-C4, CE-U1, CE-U3]
