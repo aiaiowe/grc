@@ -4,7 +4,7 @@ The master copy of our risk register and control assessments. The trust
 center at https://aiaiowe.uk/trust/ is built from the newest `main` of this
 repository, within an hour of each change, and only after its build has
 checked that every commit since genesis is signed by a root key. The live
-site names the commit it shows at https://aiaiowe.uk/.well-known/grc-commit.
+site names the commit it shows at https://aiaiowe.uk/.well-known/grc-commit.txt.
 
 | Path | What |
 | :- | :- |
