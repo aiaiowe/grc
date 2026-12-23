@@ -24,8 +24,9 @@ site names the commit it shows at https://aiaiowe.uk/.well-known/grc-commit.txt.
 ## Embargoed risks
 
 A risk that would help an attacker before it is fixed, such as an unpatched
-vulnerability, is held in a private annex until the fix ships, then moved
-here with what happened. This file states how many embargoed entries exist
-and their highest rating.
+vulnerability, is held in a private annex until the fix ships. So is an open
+legal question, until it is settled or its embargo date passes. Each entry
+is then moved here with what happened. This file states how many embargoed
+entries exist and their highest rating.
 
-Embargoed entries: 0.
+Embargoed entries: 1. Highest rating: 4 (low).
