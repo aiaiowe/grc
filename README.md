@@ -29,4 +29,4 @@ legal question, until it is settled or its embargo date passes. Each entry
 is then moved here with what happened. This file states how many embargoed
 entries exist and their highest rating.
 
-Embargoed entries: 2. Highest rating: 9 (medium).
+Embargoed entries: 3. Highest rating: 9 (medium).

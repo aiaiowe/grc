@@ -61,30 +61,37 @@
   asset: Threat-intel honeypots
   owner: Founder
   risk: >-
-    We plan decoy hosts that log what reaches them and, in the style of
-    Thinkst's artex-killa, answer AI attack agents with text that asks them to
-    stop. Before advice from a solicitor, three questions are open. First,
-    whether a reply that makes an attacker's agent halt its own work could be
-    an unauthorised act impairing a computer under section 3 of the Computer
-    Misuse Act 1990. Second, the UK GDPR basis for logging source IP addresses
-    and agent intent. Third, liability if a decoy is compromised and used
-    against someone else.
+    We run a decoy host that accepts connections on every port, logs what
+    arrives first and, in the style of Thinkst's artex-killa, answers AI
+    attack agents with text that asks them to stop. Before advice from a
+    solicitor, four questions are open. First, whether a reply that makes an
+    attacker's agent halt its own work could be an unauthorised act impairing
+    a computer under section 3 of the Computer Misuse Act 1990. Second, the UK
+    GDPR basis for logging source IP addresses and what they send. Third,
+    liability if a decoy is compromised and used against someone else. Fourth,
+    other people's passwords and keys may be in what attackers send.
   likelihood: 2
   impact: 4
   treatment: accept
-  accepted: 2026-12-20
-  review: 2027-01-20
+  accepted: 2026-12-26
+  review: 2027-01-25
   rationale: >-
-    The decoys only answer traffic that reaches them unasked and do not
-    connect out to anyone. Prosecutions for defensive deception are not known
-    to us. Real attack data is the core of the threat feed. Acceptance holds
-    only under these conditions. Decoys run on our own isolated
-    infrastructure and are never advertised to real users. Replies are text
-    asking the agent to stop, never commands that run code, delete or exfiltrate data on the
-    sender's side. There is no hack-back. Logs keep only time, source IP,
-    request line and stated intent, for at most 90 days, and raw IPs never
-    enter the community feed. We stop or change course at once if counsel
-    advises.
+    The decoy only answers traffic that reaches it unasked. Its firewall lets
+    it open no connection and answer no UDP, so it cannot be used to amplify
+    or to attack. Prosecutions for defensive deception are not known to us.
+    Real attack data is the core of the threat feed. Acceptance holds only
+    under these conditions. The decoy runs on its own host, in a
+    provider account or team that holds only decoys, with no route or
+    credential to our systems, and is never advertised to real users. Replies are text asking the agent to stop, never
+    commands that run code, delete or exfiltrate data on the sender's side.
+    There is no hack-back. Logs keep the time, source IP, port, the first
+    4 KiB of each connection and, for web requests, the request, client name
+    and up to 2 KiB of the body. Known shapes of keys and passwords are
+    replaced before anything is written. Logs are deleted after 90 days at
+    most. The addresses that connections come from never enter any feed.
+    Servers that attack payloads name may, after a person's review, always as
+    a question to the user and with an expiry date. We stop or change course
+    at once if counsel advises.
   consequence: >-
     Possible criminal or civil liability and reputational harm if the
     conditions are breached or counsel advises against. Review at 30 days
