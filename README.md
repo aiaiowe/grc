@@ -1,3 +1,5 @@
+<img src="https://aiaiowe.uk/img/mark.svg" width="72" alt="AIAIOWE logo">
+
 # AIAIOWE governance, risk and compliance
 
 The master copy of our risk register and control assessments. The trust
